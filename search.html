@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Find a Ride - CarpoolCM</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f7f6;
+            color: #222;
+        }
+
+        header {
+            background: #1b5e20;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin-bottom: 5px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .search-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+
+        .search-card h2 {
+            text-align: center;
+            color: #1b5e20;
+            margin-bottom: 25px;
+        }
+
+        .search-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr auto;
+            gap: 15px;
+            align-items: end;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 7px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #1b5e20;
+        }
+
+        .search-button {
+            padding: 13px 22px;
+            background: #1b5e20;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .search-button:hover {
+            background: #2e7d32;
+        }
+
+        .results-title {
+            margin-bottom: 20px;
+        }
+
+        .ride-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .route {
+            font-size: 21px;
+            font-weight: bold;
+            color: #1b5e20;
+            margin-bottom: 15px;
+        }
+
+        .ride-info {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .info-box {
+            background: #f4f7f6;
+            padding: 12px;
+            border-radius: 7px;
+        }
+
+        .info-box strong {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .book-button {
+            display: inline-block;
+            padding: 11px 20px;
+            background: #1b5e20;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+            font-weight: bold;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 25px;
+            color: #1b5e20;
+            text-decoration: none;
+        }
+
+        @media (max-width: 800px) {
+            .search-form {
+                grid-template-columns: 1fr;
+            }
+
+            .ride-info {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>CarpoolCM</h1>
+    <p>Find a ride and travel together.</p>
+</header>
+
+<div class="container">
+
+    <div class="search-card">
+
+        <h2>Find a Ride</h2>
+
+        <form class="search-form" action="/search" method="GET">
+
+            <div class="form-group">
+                <label for="from">From</label>
+                <input
+                    type="text"
+                    id="from"
+                    name="from"
+                    placeholder="e.g. Douala"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label for="to">To</label>
+                <input
+                    type="text"
+                    id="to"
+                    name="to"
+                    placeholder="e.g. Yaoundé"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label for="date">Travel Date</label>
+                <input
+                    type="date"
+                    id="date"
+                    name="date"
+                    required>
+            </div>
+
+            <button type="submit" class="search-button">
+                Search
+            </button>
+
+        </form>
+
+    </div>
+
+    <h2 class="results-title">Available Rides</h2>
+
+    <!-- Example ride -->
+
+    <div class="ride-card">
+
+        <div class="route">
+            Douala → Yaoundé
+        </div>
+
+        <div class="ride-info">
+
+            <div class="info-box">
+                <strong>📅 Date</strong>
+                25 August 2026
+            </div>
+
+            <div class="info-box">
+                <strong>🕐 Time</strong>
+                08:00 AM
+            </div>
+
+            <div class="info-box">
+                <strong>💺 Seats</strong>
+                3 available
+            </div>
+
+            <div class="info-box">
+                <strong>💰 Price</strong>
+                5,000 FCFA
+            </div>
+
+        </div>
+
+        <p><strong>Vehicle:</strong> Toyota Corolla</p>
+
+        <br>
+
+        <a href="#" class="book-button">
+            Request Seat
+        </a>
+
+    </div>
+
+    <a href="/" class="back-link">
+        ← Back to Home
+    </a>
+
+</div>
+
+</body>
+</html>

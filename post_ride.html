@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>CarpoolCM - Post a Ride</title>
+
+    <link
+        rel="stylesheet"
+       <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    >
+
+</head>
+
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="header">
+
+        <h1>CarpoolCM</h1>
+
+        <p>Travel together and share the cost.</p>
+
+    </header>
+
+
+    <!-- NAVIGATION -->
+
+    <nav class="navbar">
+
+        <a href="/">
+            Find a Ride
+        </a>
+
+        <a href="/post-ride">
+            Post a Ride
+        </a>
+
+    </nav>
+
+
+    <!-- POST RIDE FORM -->
+
+    <section class="post-container">
+
+        <h2>Post a Ride</h2>
+
+
+        {% if success %}
+
+        <div class="success-message">
+            ✅ {{ success }}
+        </div>
+
+        {% endif %}
+
+
+        <form
+            action="/post-ride"
+            method="POST"
+            class="post-form"
+        >
+
+
+            <div class="form-group">
+
+                <label>From</label>
+
+                <input
+                    type="text"
+                    name="from"
+                    placeholder="e.g. Douala"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>To</label>
+
+                <input
+                    type="text"
+                    name="to"
+                    placeholder="e.g. Yaounde"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Travel Date</label>
+
+                <input
+                    type="date"
+                    name="date"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Departure Time</label>
+
+                <input
+                    type="time"
+                    name="time"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Vehicle</label>
+
+                <input
+                    type="text"
+                    name="vehicle"
+                    placeholder="e.g. Toyota Corolla"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Available Seats</label>
+
+                <input
+                    type="number"
+                    name="seats"
+                    min="1"
+                    max="8"
+                    placeholder="e.g. 3"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Price (FCFA)</label>
+
+                <input
+                    type="number"
+                    name="price"
+                    min="0"
+                    placeholder="e.g. 5000"
+                    required
+                >
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="post-button"
+            >
+                Post Ride
+            </button>
+
+
+        </form>
+
+    </section>
+
+
+</body>
+
+</html>
